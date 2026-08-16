@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ContadorService } from '../../contador.service';
+import { AppRoutePaths } from '../../../../core/routes/app-route-paths';
 
 @Component({
   selector: 'app-adicionar-contador-page',
@@ -61,6 +62,8 @@ export class AdicionarContadorPage {
       return;
     }
 
-    const contador = this.formulario.getRawValue();
+    const postContador = this.formulario.getRawValue();
+    this.contadorService.salvar(postContador);
+    this.router.navigate([AppRoutePaths.listaContadores]);
   }
 }
