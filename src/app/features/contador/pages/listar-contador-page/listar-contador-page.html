@@ -1,1 +1,13 @@
-<p>listar-contador-page works!</p>
+<header class="cabecalho">
+      <div>
+        <h1>Contadores</h1>
+        <p>Lista de contadores criados</p>
+      </div>
+
+      <button
+        class="adicionar"
+        [routerLink]="['/{{ AppRoutePaths.contadores }}', 'adicionar']"
+      >
+        + Adicionar jornada
+      </button>
+    </header>

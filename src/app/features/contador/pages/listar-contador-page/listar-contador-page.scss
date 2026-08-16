@@ -1,0 +1,79 @@
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 32px;
+
+  h1 {
+    margin: 0;
+    font-size: 32px;
+  }
+
+  p {
+    margin-top: 6px;
+    color: #6b7280;
+  }
+}
+
+.adicionar {
+  border: none;
+  border-radius: 10px;
+
+  padding: 14px 20px;
+
+  background-color: #50ffa2;
+  color: #123;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.adicionar:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 20px;
+  }
+
+  .cabecalho {
+    align-items: flex-start;
+    gap: 20px;
+    flex-direction: column;
+  }
+
+  .resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .adicionar {
+    width: 100%;
+  }
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 16px 32px;
+
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb;
+
+  h2 {
+    margin: 0;
+  }
+}
