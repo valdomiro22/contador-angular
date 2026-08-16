@@ -4,7 +4,6 @@ export interface Contador {
   valorAtual: number | null;
   incremento: number | null;
   decremento: number | null;
-
   valorInicial: number | null;
   valorMinimo: number | null;
   valorMaximo: number | null;

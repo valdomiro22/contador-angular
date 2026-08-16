@@ -1,13 +1,18 @@
-<header class="cabecalho">
-      <div>
-        <h1>Contadores</h1>
-        <p>Lista de contadores criados</p>
-      </div>
+<div class="container">
+  <header class="cabecalho">
+    <div>
+      <h1>Contadores</h1>
+      <p>Lista de contadores criados</p>
+    </div>
 
-      <button
-        class="adicionar"
-        [routerLink]="['/{{ AppRoutePaths.contadores }}', 'adicionar']"
-      >
-        + Adicionar jornada
-      </button>
-    </header>
+    <button class="adicionar" [routerLink]="['/{{ AppRoutePaths.contadores }}', 'adicionar']">
+      Adicionar contador
+    </button>
+  </header>
+
+  <div class="listagem">
+    @for (cont of listaContadores(); track cont.id) {
+      <app-item-contador-component class="item-contador" [contador]="cont" />
+    }
+  </div>
+</div>

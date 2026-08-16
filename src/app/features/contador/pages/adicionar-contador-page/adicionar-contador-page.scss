@@ -6,12 +6,7 @@
   align-items: flex-start;
 
   padding: 48px 24px;
-
-  background: linear-gradient(
-    135deg,
-    #eef2ff,
-    #f8fafc
-  );
+  background: var(color-background);
 }
 
 form {
@@ -20,7 +15,7 @@ form {
 
   padding: 36px;
 
-  background-color: #ffffff;
+  background-color: var(--color-on-primary-container);
 
   border: 1px solid #e2e8f0;
   border-radius: 18px;
@@ -36,7 +31,8 @@ form {
   h2 {
     margin: 0;
 
-    color: #0f172a;
+    // color: #0f172a;
+    color: var(--color-primary-container);
 
     font-size: 28px;
     font-weight: 700;
@@ -45,7 +41,7 @@ form {
   p {
     margin: 6px 0 0;
 
-    color: #64748b;
+    color: var(--color-primary-container);
 
     font-size: 14px;
   }
@@ -68,7 +64,7 @@ form {
 label {
   margin-bottom: 7px;
 
-  color: #334155;
+  color: var(--color-primary-container);
 
   font-size: 14px;
   font-weight: 600;
@@ -140,11 +136,13 @@ button {
   border: none;
   border-radius: 10px;
 
-  background: linear-gradient(
-    135deg,
-    #4f46e5,
-    #2563eb
-  );
+  background: var(--color-yellow-project);
+
+  // background: linear-gradient(
+  //   135deg,
+  //   #4f46e5,
+  //   #2563eb
+  // );
 
   color: #ffffff;
 
