@@ -1,1 +1,121 @@
-<p>adicionar-contador-page works!</p>
+<div id="container">
+  <form
+    [formGroup]="formulario"
+    (ngSubmit)="adicionar()"
+  >
+    <div class="cabecalho-form">
+      <h2>Adicionar contador</h2>
+      <p>Configure os valores e limites do seu contador.</p>
+    </div>
+
+    <div class="campo campo-completo">
+      <label for="nome">Nome</label>
+
+      <input
+        type="text"
+        id="nome"
+        formControlName="nome"
+        placeholder="Ex: Horas de estudo"
+      >
+
+      @if (
+        formulario.controls.nome.touched &&
+        formulario.controls.nome.hasError('required')
+      ) {
+        <span class="erro">Digite o nome</span>
+      }
+    </div>
+
+    <div class="linha">
+      <div class="campo">
+        <label for="valorAtual">Valor atual</label>
+
+        <input
+          type="number"
+          id="valorAtual"
+          formControlName="valorAtual"
+        >
+      </div>
+
+      <div class="campo">
+        <label for="valorInicial">Valor inicial</label>
+
+        <input
+          type="number"
+          id="valorInicial"
+          formControlName="valorInicial"
+        >
+      </div>
+    </div>
+
+    <div class="linha">
+      <div class="campo">
+        <label for="incremento">Incremento</label>
+
+        <input
+          type="number"
+          id="incremento"
+          formControlName="incremento"
+        >
+
+        @if (
+          formulario.controls.incremento.touched &&
+          formulario.controls.incremento.hasError('required')
+        ) {
+          <span class="erro">Digite o incremento</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="decremento">Decremento</label>
+
+        <input
+          type="number"
+          id="decremento"
+          formControlName="decremento"
+        >
+      </div>
+    </div>
+
+    <div class="linha">
+      <div class="campo">
+        <label for="valorMinimo">Valor mínimo</label>
+
+        <input
+          type="number"
+          id="valorMinimo"
+          formControlName="valorMinimo"
+        >
+      </div>
+
+      <div class="campo">
+        <label for="valorMaximo">Valor máximo</label>
+
+        <input
+          type="number"
+          id="valorMaximo"
+          formControlName="valorMaximo"
+        >
+      </div>
+    </div>
+
+    <div class="campo campo-completo">
+      <label for="meta">Meta</label>
+
+      <input
+        type="number"
+        id="meta"
+        formControlName="meta"
+        placeholder="Objetivo desejado"
+      >
+
+      <span class="ajuda">
+        Valor de referência. O contador poderá ultrapassar essa meta.
+      </span>
+    </div>
+
+    <button type="submit">
+      Adicionar contador
+    </button>
+  </form>
+</div>
