@@ -6,10 +6,11 @@ import { Contador } from '../../models/contador';
 import { BotaoAdicionarComponent } from '../../components/botao-adicionar-component/botao-adicionar-component';
 import { BotaoSubtrairComponent } from '../../components/botao-subtrair-component/botao-subtrair-component';
 import { I } from '@angular/cdk/keycodes';
+import { MenuOpcoes } from "../../components/menu-opcoes/menu-opcoes";
 
 @Component({
   selector: 'app-home-page',
-  imports: [BotaoAdicionarComponent, BotaoSubtrairComponent],
+  imports: [BotaoAdicionarComponent, BotaoSubtrairComponent, MenuOpcoes],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
