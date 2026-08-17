@@ -4,10 +4,10 @@ import { Contador } from '../../models/contador';
 import { ContadorService } from '../../contador.service';
 
 @Component({
-  selector: 'app-menu-opcoes',
+  selector: 'app-menu-navegacao',
   imports: [RouterLink],
-  templateUrl: './menu-opcoes.html',
-  styleUrls: ['./menu-opcoes.scss'],
+  templateUrl: './menu-navegacao.html',
+  styleUrls: ['./menu-navegacao.scss'],
 })
 export class MenuOpcoes implements OnInit {
   readonly contador = signal<Contador | null>(null);

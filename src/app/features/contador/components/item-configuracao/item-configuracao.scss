@@ -1,0 +1,50 @@
+.item {
+  height: 50px;
+  display: flex;
+  flex-direction: row;
+  padding: 16px;
+}
+
+.conteudo-esquerdo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.conteudo-descricao {
+  margin-left: 16px;
+}
+
+.icone-botao {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.icone2 {
+  cursor: pointer;
+  width: fit-content;
+  height: fit-content;
+  padding: 8px;
+}
+
+.icone2:hover {
+  cursor: pointer;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: 50%;
+}
+
+.cor-verde {
+  --mat-slide-toggle-selected-track-color: var(--color-bright-teal);
+  --mat-slide-toggle-selected-handle-color: white;
+
+  --mat-slide-toggle-selected-hover-track-color: var(--color-bright-teal);
+  --mat-slide-toggle-selected-hover-handle-color: white;
+
+  --mat-slide-toggle-selected-focus-track-color: var(--color-bright-teal);
+  --mat-slide-toggle-selected-focus-handle-color: white;
+
+  --mat-slide-toggle-selected-pressed-track-color: var(--color-bright-teal);
+  --mat-slide-toggle-selected-pressed-handle-color: white;
+}

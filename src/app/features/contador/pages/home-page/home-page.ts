@@ -6,7 +6,7 @@ import { Contador } from '../../models/contador';
 import { BotaoAdicionarComponent } from '../../components/botao-adicionar-component/botao-adicionar-component';
 import { BotaoSubtrairComponent } from '../../components/botao-subtrair-component/botao-subtrair-component';
 import { I } from '@angular/cdk/keycodes';
-import { MenuOpcoes } from "../../components/menu-opcoes/menu-opcoes";
+import { MenuOpcoes } from "../../components/menu-navegacao/menu-opcoes";
 
 @Component({
   selector: 'app-home-page',
@@ -43,7 +43,13 @@ export class HomePage implements OnInit {
   }
 
   formatarValor(valor: number): string {
-    return valor.toString().padStart(6, '0');
+    let digitos = 4;
+
+    if (this.contador()!.valorAtual > 9999 || this.contador()!.valorMaximo > 9999) {
+      digitos = 6;
+    }
+
+    return valor.toString().padStart(digitos, '0');
   }
 
   incrementar(): void {
