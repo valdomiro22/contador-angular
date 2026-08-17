@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Contador } from './models/contador';
-import { PutContadorRequest } from './models/post-contador-request';
 import { putRequestParaContador, postRequestParaContador } from './mappers/contador-mapper';
-import { PostContadorRequest } from './models/put-contador-request copy';
+import { PostContadorRequest } from './models/post-contador-request';
+import { PutContadorRequest } from './models/put-contador-request';
 
 @Injectable({
   providedIn: 'root',
@@ -17,8 +17,8 @@ export class ContadorService {
 
   salvar(request: PostContadorRequest): void {
     const contadores = this.listar();
-    const contador = postRequestParaContador(request);  // Converte o postRequest para Contador
-    
+    const contador = postRequestParaContador(request); // Converte o postRequest para Contador
+
     contadores.push(contador);
     this.salvarLista(contadores);
   }
@@ -34,8 +34,42 @@ export class ContadorService {
     if (index === -1) return;
 
     const contadorAtual = contadores[index];
-    contadores[index] = putRequestParaContador(request, contadorAtual);  // Converte o putRequest para contador
+    contadores[index] = putRequestParaContador(request, contadorAtual); // Converte o putRequest para contador
     this.salvarLista(contadores);
+  }
+
+  incrementar(id: string): Contador | undefined {
+    const contadores = this.listar();
+
+    const index = contadores.findIndex((contador) => contador.id === id);
+
+    if (index === -1) return undefined;
+
+    const contador = contadores[index];
+
+    contador.valorAtual += contador.incremento;
+    contador.editadoEm = new Date().toISOString();
+
+    this.salvarLista(contadores);
+
+    return contador;
+  }
+
+  decrementar(id: string): Contador | undefined {
+    const contadores = this.listar();
+
+    const index = contadores.findIndex((contador) => contador.id === id);
+
+    if (index === -1) return undefined;
+
+    const contador = contadores[index];
+
+    contador.valorAtual -= contador.incremento;
+    contador.editadoEm = new Date().toISOString();
+
+    this.salvarLista(contadores);
+
+    return contador;
   }
 
   deletar(id: string): void {

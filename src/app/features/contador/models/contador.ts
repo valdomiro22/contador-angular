@@ -1,12 +1,12 @@
 export interface Contador {
   id: string;
   nome: string;
-  valorAtual: number | null;
-  incremento: number | null;
-  decremento: number | null;
-  valorInicial: number | null;
-  valorMinimo: number | null;
-  valorMaximo: number | null;
+  valorAtual: number;
+  incremento: number;
+  decremento: number;
+  valorInicial: number;
+  valorMinimo: number;
+  valorMaximo: number;
   meta: number | null;
 
   // mostrarBotaoReset: boolean;

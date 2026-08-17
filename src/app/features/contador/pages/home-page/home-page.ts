@@ -1,9 +1,71 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { ContadorService } from '../../contador.service';
+import { ActivatedRoute } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { Contador } from '../../models/contador';
+import { BotaoAdicionarComponent } from '../../components/botao-adicionar-component/botao-adicionar-component';
+import { BotaoSubtrairComponent } from '../../components/botao-subtrair-component/botao-subtrair-component';
+import { I } from '@angular/cdk/keycodes';
 
 @Component({
   selector: 'app-home-page',
-  imports: [],
+  imports: [BotaoAdicionarComponent, BotaoSubtrairComponent],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
-export class HomePage {}
+export class HomePage implements OnInit {
+  private readonly contadorService = inject(ContadorService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly dialog = inject(MatDialog);
+  readonly contador = signal<Contador | null>(null);
+
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+
+    if (!id) {
+      console.error('ID no contador não encontrado na rota');
+      return;
+    }
+
+    this.buscarContador(id);
+  }
+
+  buscarContador(id: string) {
+    const contadorEncontrado = this.contadorService.buscarPorId(id);
+
+    if (!contadorEncontrado) {
+      console.error('Contador não encontrado');
+      return;
+    }
+
+    this.contador.set(contadorEncontrado);
+  }
+
+  formatarValor(valor: number): string {
+    return valor.toString().padStart(6, '0');
+  }
+
+  incrementar(): void {
+    const contadorAtual = this.contador();
+
+    if (!contadorAtual) return;
+
+    const contadorAtualizado = this.contadorService.incrementar(contadorAtual.id);
+
+    if (!contadorAtualizado) return;
+
+    this.contador.set(contadorAtualizado);
+  }
+
+  decrementar() {
+    const contadorAtual = this.contador();
+
+    if (!contadorAtual) return;
+
+    const contadorAtualizado = this.contadorService.decrementar(contadorAtual.id);
+
+    if (!contadorAtualizado) return;
+
+    this.contador.set(contadorAtualizado);
+  }
+}

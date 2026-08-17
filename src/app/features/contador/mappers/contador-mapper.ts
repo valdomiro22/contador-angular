@@ -1,6 +1,6 @@
 import { Contador } from '../models/contador';
-import { PutContadorRequest } from '../models/post-contador-request';
-import { PostContadorRequest } from '../models/put-contador-request copy';
+import { PostContadorRequest } from '../models/post-contador-request';
+import { PutContadorRequest } from '../models/put-contador-request';
 
 export function postRequestParaContador(request: PostContadorRequest): Contador {
   return {

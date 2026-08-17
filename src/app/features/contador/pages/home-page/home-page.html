@@ -1,1 +1,21 @@
-<p>home-page works!</p>
+<div class="container">
+  <div class="display">
+    <p>{{ formatarValor(contador()?.valorAtual ?? 0) }}</p>
+  </div>
+
+  <app-botao-adicionar-component
+    class="botao"
+    (clicou)="incrementar()"
+    [isPrincipal]="false"
+    [efeitoAoClicar]="false"
+  />
+
+  <app-botao-subtrair-component
+    class="botao"
+    (clicou)="decrementar()"
+    [isPrincipal]="false"
+    [efeitoAoClicar]="false"
+  />
+
+
+</div>

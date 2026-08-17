@@ -12,7 +12,11 @@
 
   <div class="listagem">
     @for (cont of listaContadores(); track cont.id) {
-      <app-item-contador-component class="item-contador" [contador]="cont" />
+      <app-item-contador-component
+        class="item-contador"
+        [contador]="cont"
+        [routerLink]="['/{{ AppRoutePaths.contador }}', cont.id]"
+      />
     }
   </div>
 </div>
