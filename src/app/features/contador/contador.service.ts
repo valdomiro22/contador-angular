@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Contador } from './models/contador';
-import { putRequestParaContador, postRequestParaContador } from './mappers/contador-mapper';
+import { postRequestParaContador, putRequestParaContador } from './mappers/contador-mapper';
 import { PostContadorRequest } from './models/post-contador-request';
 import { PutContadorRequest } from './models/put-contador-request';
+import { PatchContadorRequest } from './models/PatchContadorRequest';
 
 @Injectable({
   providedIn: 'root',
@@ -79,5 +80,24 @@ export class ContadorService {
 
   private salvarLista(contadores: Contador[]): void {
     localStorage.setItem(this.chave, JSON.stringify(contadores));
+  }
+
+  atualizacaoParcial(id: string, dados: PatchContadorRequest): Contador | null {
+    const contadores = this.listar();
+
+    const indice = contadores.findIndex((contador) => contador.id === id);
+
+    if (indice === -1) {
+      return null;
+    }
+
+    contadores[indice] = {
+      ...contadores[indice],
+      ...dados,
+    };
+
+    this.salvarLista(contadores);
+
+    return contadores[indice];
   }
 }

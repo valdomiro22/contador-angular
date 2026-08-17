@@ -3,9 +3,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { ContadorService } from '../../contador.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Contador } from '../../models/contador';
-import { I } from '@angular/cdk/keycodes';
-import { ItemConfiguracao } from "../../components/item-configuracao/item-configuracao";
-import { MenuOpcoes } from "../../components/menu-navegacao/menu-opcoes";
+import { ItemConfiguracao } from '../../components/item-configuracao/item-configuracao';
+import { MenuOpcoes } from '../../components/menu-navegacao/menu-opcoes';
+import { AlertDialog } from '../../components/alert-dialog/alert-dialog';
+import { InserirValorDialog } from '../../components/inserir-valor-dialog/inserir-valor-dialog';
 
 @Component({
   selector: 'app-configuracoes-contador-page',
@@ -44,182 +45,88 @@ export class ConfiguracoesContadorPage implements OnInit {
   }
 
   abrirAlerta(): void {
-    // const dialogRef = this.dialog.open(AlertaDialog);
+    const dialogRef = this.dialog.open(AlertDialog);
 
-    // dialogRef.afterClosed().subscribe((confirmou) => {
-    //   if (confirmou) {
-    //     this.deletar();
-    //   }
-    // });
+    dialogRef.afterClosed().subscribe((confirmou) => {
+      if (confirmou) {
+        this.deletar();
+      }
+    });
   }
 
   abrirDialogMeta(campo: string, titulo: string, valorAtual: string | number): void {
-    // const dialogRef = this.dialog.open(InserirValorDialog, {
-    //   width: '400px',
-    //   height: '250px',
-    //   data: { campo, titulo, valorAtual },
-    // });
+    const dialogRef = this.dialog.open(InserirValorDialog, {
+      width: '400px',
+      height: '250px',
+      data: { campo, titulo, valorAtual },
+    });
 
-    // dialogRef.afterClosed().subscribe((valor) => {
-    //   if (valor === undefined || valor === null || valor === '') {
-    //     return;
-    //   }
+    dialogRef.afterClosed().subscribe((valor) => {
+      if (valor === undefined || valor === null || valor === '') {
+        return;
+      }
 
-    //   if (campo === 'nome') {
-    //     this.atualizarNome(String(valor));
-    //   }
+      if (campo === 'nome') {
+        this.atualizarNome(String(valor));
+      }
 
-    //   if (campo === 'valor-atual') {
-    //     this.atualizarValorAtual(Number(valor));
-    //   }
+      if (campo === 'valor-atual') {
+        this.atualizarValorAtual(Number(valor));
+      }
 
-    //   if (campo === 'valor-minimo') {
-    //     this.atualizarValorMinimo(Number(valor));
-    //   }
+      if (campo === 'valor-minimo') {
+        this.atualizarValorMinimo(Number(valor));
+      }
 
-    //   if (campo === 'valor-maximo') {
-    //     this.atualizarValorMaximo(Number(valor));
-    //   }
+      if (campo === 'valor-maximo') {
+        this.atualizarValorMaximo(Number(valor));
+      }
 
-    //   if (campo === 'meta') {
-    //     this.atualizarValorMeta(Number(valor));
-    //   }
+      if (campo === 'meta') {
+        this.atualizarValorMeta(Number(valor));
+      }
 
-    //   if (campo === 'incremento') {
-    //     this.atualizarIncremento(Number(valor));
-    //   }
+      if (campo === 'incremento') {
+        this.atualizarIncremento(Number(valor));
+      }
 
-    //   if (campo === 'decremento') {
-    //     this.atualizarDecremento(Number(valor));
-    //   }
-    // });
+      if (campo === 'decremento') {
+        this.atualizarDecremento(Number(valor));
+      }
+    });
   }
 
   private atualizarNome(nome: string): void {
-    // const id = this.contador()?.id;
-
-    // if (!id) return;
-
-    // this.contadorService.atualizacaoParcial(id, { nome }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) => (contador ? { ...contador, nome } : null));
-    //     console.log('Atualizado: nome do contador');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar nome:', erro);
-    //   },
-    // });
+    this.atualizarContador({ nome });
   }
 
   private atualizarValorAtual(valorAtual: number): void {
-    // const id = this.contador()?.id;
-
-    // if (!id) return;
-
-    // this.contadorService.atualizacaoParcial(id, { valorAtual }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) => (contador ? { ...contador, valorAtual } : null));
-    //     console.log('Atualizado: valor atual');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar valor atual:', erro);
-    //   },
-    // });
+    this.atualizarContador({ valorAtual });
   }
 
   private atualizarValorMinimo(valorMinimo: number): void {
-    // const id = this.contador()?.id;
-
-    // if (!id) return;
-
-    // this.contadorService.atualizacaoParcial(id, { valorMinimo: valorMinimo }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, valorMinimo: valorMinimo } : null,
-    //     );
-    //     console.log('Atualizado: valor minimo');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar valor minimo:', erro);
-    //   },
-    // });
+    this.atualizarContador({ valorMinimo });
   }
 
   private atualizarValorMaximo(valorMaximo: number): void {
-    // const id = this.contador()?.id;
-
-    // if (!id) return;
-
-    // this.contadorService.atualizacaoParcial(id, { valorMaximo: valorMaximo }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, valorMaximo: valorMaximo } : null,
-    //     );
-    //     console.log('Atualizado: valor maximo');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar valor maximo:', erro);
-    //   },
-    // });
+    this.atualizarContador({ valorMaximo });
   }
 
   private atualizarValorMeta(meta: number): void {
-    // const id = this.contador()?.id;
-
-    // if (!id) return;
-
-    // this.contadorService.atualizacaoParcial(id, { meta: meta }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) => (contador ? { ...contador, meta: meta } : null));
-    //     console.log('Atualizado: meta');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar meta:', erro);
-    //   },
-    // });
+    this.atualizarContador({ meta });
   }
 
   private atualizarIncremento(incremento: number): void {
-    // const id = this.contador()?.id;
-
-    // if (!id) return;
-
-    // this.contadorService.atualizacaoParcial(id, { incremento: incremento }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, incremento: incremento } : null,
-    //     );
-    //     console.log('Atualizado: incremento');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar incremento:', erro);
-    //   },
-    // });
+    this.atualizarContador({ incremento });
   }
 
   private atualizarDecremento(decremento: number): void {
-    // const id = this.contador()?.id;
-
-    // if (!id) return;
-
-    // this.contadorService.atualizacaoParcial(id, { decremento: decremento }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, decremento: decremento } : null,
-    //     );
-    //     console.log('Atualizado: decremento');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar decremento:', erro);
-    //   },
-    // });
+    this.atualizarContador({ decremento });
   }
 
   atualizarOperacaoPrincipal(operacao: boolean): void {
     // const id = this.contador()?.id;
-
     // if (!id) return;
-
     // this.contadorService.atualizacaoParcial(id, { subtracaoComoPrincipal: operacao }).subscribe({
     //   next: () => {
     //     this.contador.update((contador) =>
@@ -235,9 +142,7 @@ export class ConfiguracoesContadorPage implements OnInit {
 
   mostrarBotaoReset(mostrar: boolean): void {
     // const id = this.contador()?.id;
-
     // if (!id) return;
-
     // this.contadorService.atualizacaoParcial(id, { mostrarBotaoReset: mostrar }).subscribe({
     //   next: () => {
     //     this.contador.update((contador) =>
@@ -253,9 +158,7 @@ export class ConfiguracoesContadorPage implements OnInit {
 
   mostrarBotaoEditar(mostrar: boolean): void {
     // const id = this.contador()?.id;
-
     // if (!id) return;
-
     // this.contadorService.atualizacaoParcial(id, { mostrarBotaoEditar: mostrar }).subscribe({
     //   next: () => {
     //     this.contador.update((contador) =>
@@ -271,9 +174,7 @@ export class ConfiguracoesContadorPage implements OnInit {
 
   mostrarBotaoLimites(mostrar: boolean): void {
     // const id = this.contador()?.id;
-
     // if (!id) return;
-
     // this.contadorService.atualizacaoParcial(id, { mostrarLimites: mostrar }).subscribe({
     //   next: () => {
     //     this.contador.update((contador) =>
@@ -289,9 +190,7 @@ export class ConfiguracoesContadorPage implements OnInit {
 
   confirmarAntesResetar(confirmar: boolean): void {
     // const id = this.contador()?.id;
-
     // if (!id) return;
-
     // this.contadorService.atualizacaoParcial(id, { confirmarAntesResetar: confirmar }).subscribe({
     //   next: () => {
     //     this.contador.update((contador) =>
@@ -307,9 +206,7 @@ export class ConfiguracoesContadorPage implements OnInit {
 
   efeitoAoClicar(efeito: boolean): void {
     // const id = this.contador()?.id;
-
     // if (!id) return;
-
     // this.contadorService.atualizacaoParcial(id, { efeitoVisualAoClicar: efeito }).subscribe({
     //   next: () => {
     //     this.contador.update((contador) =>
@@ -325,13 +222,10 @@ export class ConfiguracoesContadorPage implements OnInit {
 
   deletar(): void {
     // const id = this.contador()?.id;
-
     // if (!id) return;
-
     // this.contadorService.deletarContador(id).subscribe({
     //   next: () => {
     //     this.console.log('Contador deletado');
-
     //     void this.router.navigateByUrl('/contador', {
     //       replaceUrl: true,
     //     });
@@ -342,6 +236,17 @@ export class ConfiguracoesContadorPage implements OnInit {
     // });
   }
 
+  private atualizarContador(dados: Partial<Contador>): void {
+    const id = this.contador()?.id;
+
+    if (!id) return;
+
+    const atualizado = this.contadorService.atualizacaoParcial(id, dados);
+
+    if (!atualizado) return;
+
+    this.contador.set(atualizado);
+  }
+
   protected readonly console = console;
 }
-  
