@@ -35,6 +35,14 @@ export const CONTADOR_ROUTES: Routes = [
       ),
     title: 'Configurações',
   },
+  {
+    path: AppRoutePaths.detalhesContador,
+    loadComponent: () =>
+      import('./pages/detalhes-contador-page/detalhes-contador-page').then(
+        (m) => m.DetalhesContadorPage,
+      ),
+    title: 'Detalhes',
+  },
   // {
   //   path: AppRoutePaths.historicoContador,
   //   loadComponent: () =>
