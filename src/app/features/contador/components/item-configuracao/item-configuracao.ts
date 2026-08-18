@@ -17,9 +17,7 @@ export class ItemConfiguracao {
   readonly valor = input<string | number | null>();
   readonly icone2 = input.required<string>();
   readonly botao = input.required<boolean>();
-
   readonly switchAtivo = input<boolean>(false);
-
   readonly clicouIcone2 = output<void>();
   readonly onChangedSwitch = output<boolean>();
 

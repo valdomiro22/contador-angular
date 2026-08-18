@@ -17,19 +17,24 @@
   color: var(--color-text-gray);
   justify-content: space-between;
   font-weight: bold;
-  margin-top: 16px;
-  margin-bottom: 8px;
 }
 
 #qt-atual {
   color: var(--color-yellow-project);
+  margin-top: -6px;
   font-size: 24px;
   padding: 4px;
 }
 
 #vl-meta {
+  margin-top: -6px;
   font-size: 24px;
   padding: 4px;
+}
+
+#meta,
+#valor-atual{
+  justify-items: center;
 }
 
 hr {

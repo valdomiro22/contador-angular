@@ -16,11 +16,28 @@ export class ContadorService {
     return dados ? JSON.parse(dados) : [];
   }
 
-  salvar(request: PostContadorRequest): void {
+  salvar(postContador: PostContadorRequest) {
     const contadores = this.listar();
-    const contador = postRequestParaContador(request); // Converte o postRequest para Contador
+
+    const contador: Contador = {
+      id: crypto.randomUUID(),
+
+      ...postContador,
+
+      mostrarBotaoReset: true,
+      mostrarBotaoEditar: true,
+      subtracaoComoPrincipal: false,
+      mostrarLimites: true,
+      confirmarAntesResetar: true,
+      efeitoVisualAoClicar: true,
+      displayComBackground: true,
+
+      criadoEm: new Date().toISOString(),
+      editadoEm: null,
+    };
 
     contadores.push(contador);
+
     this.salvarLista(contadores);
   }
 

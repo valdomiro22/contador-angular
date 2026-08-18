@@ -9,12 +9,13 @@ export interface Contador {
   valorMaximo: number;
   meta: number | null;
 
-  // mostrarBotaoReset: boolean;
-  // mostrarBotaoEditar: boolean;
-  // subtracaoComoPrincipal: boolean;
-  // mostrarLimites: boolean;
-  // confirmarAntesResetar: boolean;
-  // efeitoVisualAoClicar: boolean;
+  mostrarBotaoReset: boolean;
+  mostrarBotaoEditar: boolean;
+  subtracaoComoPrincipal: boolean;
+  mostrarLimites: boolean;
+  confirmarAntesResetar: boolean;
+  efeitoVisualAoClicar: boolean;
+  displayComBackground: boolean;
 
   criadoEm: string;
   editadoEm: string | null;

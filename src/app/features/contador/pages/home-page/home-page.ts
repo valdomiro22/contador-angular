@@ -43,13 +43,7 @@ export class HomePage implements OnInit {
   }
 
   formatarValor(valor: number): string {
-    let digitos = 4;
-
-    if (this.contador()!.valorAtual > 9999 || this.contador()!.valorMaximo > 9999) {
-      digitos = 6;
-    }
-
-    return valor.toString().padStart(digitos, '0');
+    return valor.toString().padStart(4, '0');
   }
 
   incrementar(): void {

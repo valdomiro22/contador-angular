@@ -8,5 +8,13 @@ export interface PatchContadorRequest {
   valorMinimo?: number;
   valorMaximo?: number;
 
+  mostrarBotaoReset?: boolean;
+  mostrarBotaoEditar?: boolean;
+  subtracaoComoPrincipal?: boolean;
+  mostrarLimites?: boolean;
+  confirmarAntesResetar?: boolean;
+  efeitoVisualAoClicar?: boolean;
+  displayComBackground?: boolean;
+
   meta?: number | null;
 }

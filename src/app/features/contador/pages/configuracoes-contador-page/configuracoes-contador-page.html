@@ -1,4 +1,4 @@
-<app-menu-navegacao/>
+<app-menu-navegacao />
 
 <div id="container">
   @if (contador(); as contadorAtual) {
@@ -112,9 +112,9 @@
         )"
       />
 
-      <!-- <hr> -->
+      <hr>
 
-      <!-- <app-item-configuracao
+      <app-item-configuracao
         icone1="menu"
         descricao="Operação principal"
         icone2="arrow_forward_ios"
@@ -122,11 +122,11 @@
         [botao]="true"
         [switchAtivo]="contadorAtual.subtracaoComoPrincipal"
         (onChangedSwitch)="atualizarOperacaoPrincipal($event)"
-      /> -->
+      />
     </div>
 
     <!-- Botões e aparência -->
-    <!-- <h3 class="titulo">Botões e aparência</h3>
+    <h3 class="titulo">Botões e aparência</h3>
     <div class="bloco">
       <app-item-configuracao
         icone1="restart_alt"
@@ -167,10 +167,10 @@
         [switchAtivo]="contadorAtual.mostrarLimites"
         (onChangedSwitch)="mostrarBotaoLimites($event)"
       />
-    </div> -->
+    </div>
 
     <!-- Comportamento -->
-    <!-- <h3 class="titulo">Comportamento</h3>
+    <h3 class="titulo">Comportamento</h3>
     <div class="bloco">
       <app-item-configuracao
         icone1="fact_check"
@@ -198,7 +198,21 @@
         (onChangedSwitch)="efeitoAoClicar($event)"
       />
 
-    </div> -->
+      <hr>
+
+      <app-item-configuracao
+        icone1="assistant_on_hub"
+        descricao="Dispay com Background"
+        icone2="arrow_forward_ios"
+        [valor]="contadorAtual.efeitoVisualAoClicar
+          ? 'Exibir background no display o contador'
+          : 'Não background no display o contador'"
+        [botao]="true"
+        [switchAtivo]="contadorAtual.displayComBackground"
+        (onChangedSwitch)="displayComBackground($event)"
+      />
+
+    </div>
 
     <div
       class="deletar"

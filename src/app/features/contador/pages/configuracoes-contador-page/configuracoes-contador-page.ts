@@ -7,6 +7,7 @@ import { ItemConfiguracao } from '../../components/item-configuracao/item-config
 import { MenuOpcoes } from '../../components/menu-navegacao/menu-opcoes';
 import { AlertDialog } from '../../components/alert-dialog/alert-dialog';
 import { InserirValorDialog } from '../../components/inserir-valor-dialog/inserir-valor-dialog';
+import { AppRoutePaths } from '../../../../core/routes/app-route-paths';
 
 @Component({
   selector: 'app-configuracoes-contador-page',
@@ -124,116 +125,44 @@ export class ConfiguracoesContadorPage implements OnInit {
     this.atualizarContador({ decremento });
   }
 
-  atualizarOperacaoPrincipal(operacao: boolean): void {
-    // const id = this.contador()?.id;
-    // if (!id) return;
-    // this.contadorService.atualizacaoParcial(id, { subtracaoComoPrincipal: operacao }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, subtracaoComoPrincipal: operacao } : null,
-    //     );
-    //     console.log('Atualizado: operação principal');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar operação principal:', erro);
-    //   },
-    // });
+  atualizarOperacaoPrincipal(subtracaoComoPrincipal: boolean): void {
+    this.atualizarContador({ subtracaoComoPrincipal });
   }
 
-  mostrarBotaoReset(mostrar: boolean): void {
-    // const id = this.contador()?.id;
-    // if (!id) return;
-    // this.contadorService.atualizacaoParcial(id, { mostrarBotaoReset: mostrar }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, mostrarBotaoReset: mostrar } : null,
-    //     );
-    //     console.log('Atualizado: mostrar botão reset');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar mostrar botão reset:', erro);
-    //   },
-    // });
+  mostrarBotaoReset(mostrarBotaoReset: boolean): void {
+    this.atualizarContador({ mostrarBotaoReset });
   }
 
-  mostrarBotaoEditar(mostrar: boolean): void {
-    // const id = this.contador()?.id;
-    // if (!id) return;
-    // this.contadorService.atualizacaoParcial(id, { mostrarBotaoEditar: mostrar }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, mostrarBotaoEditar: mostrar } : null,
-    //     );
-    //     console.log('Atualizado: mostrar botão editar');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar mostrar botão editar:', erro);
-    //   },
-    // });
+  mostrarBotaoEditar(mostrarBotaoEditar: boolean): void {
+    this.atualizarContador({ mostrarBotaoEditar });
   }
 
-  mostrarBotaoLimites(mostrar: boolean): void {
-    // const id = this.contador()?.id;
-    // if (!id) return;
-    // this.contadorService.atualizacaoParcial(id, { mostrarLimites: mostrar }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, mostrarLimites: mostrar } : null,
-    //     );
-    //     console.log('Atualizado: mostrar botão limites');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar mostrar botão limites:', erro);
-    //   },
-    // });
+  mostrarBotaoLimites(mostrarLimites: boolean): void {
+    this.atualizarContador({ mostrarLimites });
   }
 
-  confirmarAntesResetar(confirmar: boolean): void {
-    // const id = this.contador()?.id;
-    // if (!id) return;
-    // this.contadorService.atualizacaoParcial(id, { confirmarAntesResetar: confirmar }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, confirmarAntesResetar: confirmar } : null,
-    //     );
-    //     console.log('Atualizado: confirmar antes de resetar');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar confirmar antes de resetar:', erro);
-    //   },
-    // });
+  confirmarAntesResetar(confirmarAntesResetar: boolean): void {
+    this.atualizarContador({ confirmarAntesResetar });
   }
 
-  efeitoAoClicar(efeito: boolean): void {
-    // const id = this.contador()?.id;
-    // if (!id) return;
-    // this.contadorService.atualizacaoParcial(id, { efeitoVisualAoClicar: efeito }).subscribe({
-    //   next: () => {
-    //     this.contador.update((contador) =>
-    //       contador ? { ...contador, efeitoVisualAoClicar: efeito } : null,
-    //     );
-    //     console.log('Atualizado: mostrar efeito ao clicar');
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao atualizar mostrar efeito ao clicar:', erro);
-    //   },
-    // });
+  efeitoAoClicar(efeitoVisualAoClicar: boolean): void {
+    this.atualizarContador({ efeitoVisualAoClicar });
+  }
+
+  displayComBackground(displayComBackground: boolean): void {
+    this.atualizarContador({ displayComBackground });
   }
 
   deletar(): void {
-    // const id = this.contador()?.id;
-    // if (!id) return;
-    // this.contadorService.deletarContador(id).subscribe({
-    //   next: () => {
-    //     this.console.log('Contador deletado');
-    //     void this.router.navigateByUrl('/contador', {
-    //       replaceUrl: true,
-    //     });
-    //   },
-    //   error: (erro) => {
-    //     console.error('Erro ao deletar contador:', erro);
-    //   },
-    // });
+    const id = this.route.snapshot.paramMap.get('id');
+
+    if (!id) {
+      console.error('ID do contador não encontrado na rota');
+      return;
+    }
+
+    this.contadorService.deletar(this.contador()!.id);
+    this.router.navigate([AppRoutePaths.listaContadores]);
   }
 
   private atualizarContador(dados: Partial<Contador>): void {
