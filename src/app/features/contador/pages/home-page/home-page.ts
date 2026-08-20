@@ -1,16 +1,18 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ContadorService } from '../../contador.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { Contador } from '../../models/contador';
 import { BotaoAdicionarComponent } from '../../components/botao-adicionar-component/botao-adicionar-component';
 import { BotaoSubtrairComponent } from '../../components/botao-subtrair-component/botao-subtrair-component';
 import { I } from '@angular/cdk/keycodes';
 import { MenuOpcoes } from "../../components/menu-navegacao/menu-opcoes";
+import { MatIcon } from '@angular/material/icon';
+import { AlertDialog } from '../../components/alert-dialog/alert-dialog';
 
 @Component({
   selector: 'app-home-page',
-  imports: [BotaoAdicionarComponent, BotaoSubtrairComponent, MenuOpcoes],
+  imports: [BotaoAdicionarComponent, BotaoSubtrairComponent, MenuOpcoes, MatIcon, RouterLink],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -29,6 +31,28 @@ export class HomePage implements OnInit {
     }
 
     this.buscarContador(id);
+  }
+
+  abrirAlerta(): void {
+    const dialogRef = this.dialog.open(AlertDialog);
+
+    dialogRef.afterClosed().subscribe((confirmou) => {
+      if (confirmou) {
+        this.resetContador();
+      }
+    });
+  }
+
+  resetContador() {
+    const contadorAtual = this.contador();
+
+    if (!contadorAtual) return;
+
+    const contadorAtualizado = this.contadorService.resetContador(contadorAtual.id);
+
+    if (!contadorAtualizado) return;
+
+    this.contador.set(contadorAtualizado);
   }
 
   buscarContador(id: string) {

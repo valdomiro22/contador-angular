@@ -24,3 +24,31 @@
     font-weight: bold;
   }
 }
+
+.acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.acao-esquerda,
+.acao-direita {
+  width: 40px;
+  height: 40px;
+}
+
+#reset {
+  color: red;
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+}
+
+#editar {
+  color: blue;
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+}

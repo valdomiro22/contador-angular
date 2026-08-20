@@ -117,4 +117,21 @@ export class ContadorService {
 
     return contadores[indice];
   }
+
+  resetContador(id: string) {
+    const contadores = this.listar();
+
+    const index = contadores.findIndex((contador) => contador.id === id);
+
+    if (index === -1) return undefined;
+
+    const contador = contadores[index];
+
+    contador.valorAtual = contador.valorMinimo;
+    contador.editadoEm = new Date().toISOString();
+
+    this.salvarLista(contadores);
+
+    return contador;
+  }
 }

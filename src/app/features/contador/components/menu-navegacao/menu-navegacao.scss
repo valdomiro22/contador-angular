@@ -23,8 +23,23 @@
 }
 
 .menu a:hover {
-  text-decoration: underline;
   font-weight: bold;
   text-decoration: none;
   color: var(--color-primary-container);
+}
+
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+  }
+
+  .menu {
+    order: 1;
+  }
+
+  h1 {
+    order: 2;
+  }
 }
