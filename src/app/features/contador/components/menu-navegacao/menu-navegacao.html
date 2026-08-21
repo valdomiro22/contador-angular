@@ -1,52 +1,74 @@
 <div class="top-bar">
   @if (contador(); as contadorAtual) {
-    <h1>{{ contadorAtual.nome }}</h1>
 
-    <ul class="menu">
+    <div class="cabecalho">
+      <h1>{{ contadorAtual.nome }}</h1>
+
+      <button
+        class="botao-menu"
+        type="button"
+        (click)="alternarMenu()"
+      >
+        <mat-icon>
+          {{ menuAberto() ? 'close' : 'menu' }}
+        </mat-icon>
+      </button>
+    </div>
+
+    <ul
+      class="menu"
+      [class.menu-aberto]="menuAberto()"
+    >
       <li>
-        <a 
+        <a
           [routerLink]="['/contador', contadorAtual.id]"
           routerLinkActive="ativo"
           [routerLinkActiveOptions]="{ exact: true }"
+          (click)="fecharMenu()"
         >
           Contador
         </a>
       </li>
+
       <li>
-        <a 
+        <a
           [routerLink]="['/contador', contadorAtual.id, 'historico']"
           routerLinkActive="ativo"
           [routerLinkActiveOptions]="{ exact: true }"
+          (click)="fecharMenu()"
         >
           Histórico
         </a>
       </li>
 
       <li>
-        <a 
+        <a
           [routerLink]="['/contador', contadorAtual.id, 'configuracoes']"
           routerLinkActive="ativo"
           [routerLinkActiveOptions]="{ exact: true }"
+          (click)="fecharMenu()"
         >
           Configurações
         </a>
       </li>
 
       <li>
-        <a 
+        <a
           [routerLink]="['/contador', contadorAtual.id, 'detalhes']"
           routerLinkActive="ativo"
           [routerLinkActiveOptions]="{ exact: true }"
+          (click)="fecharMenu()"
         >
           Detalhes
         </a>
       </li>
 
       <li>
-        <a 
+        <a
           [routerLink]="['/contador']"
           routerLinkActive="ativo"
           [routerLinkActiveOptions]="{ exact: true }"
+          (click)="fecharMenu()"
         >
           Contadores
         </a>

@@ -3,13 +3,15 @@ import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { Contador } from '../../models/contador';
 import { ContadorService } from '../../contador.service';
+import { MatIcon } from "@angular/material/icon";
 
 @Component({
   selector: 'app-menu-navegacao',
   imports: [
     RouterLink,
     RouterLinkActive,
-  ],
+    MatIcon
+],
   templateUrl: './menu-navegacao.html',
   styleUrls: ['./menu-navegacao.scss'],
 })
@@ -19,6 +21,7 @@ export class MenuOpcoes implements OnInit {
 
   private readonly route = inject(ActivatedRoute);
   private readonly contadorService = inject(ContadorService);
+  menuAberto = signal(false);
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
@@ -36,7 +39,6 @@ export class MenuOpcoes implements OnInit {
   }
 
   private buscarContador(id: string): void {
-
     const contadorEncontrado =
       this.contadorService.buscarPorId(id);
 
@@ -48,4 +50,13 @@ export class MenuOpcoes implements OnInit {
 
     this.contador.set(contadorEncontrado);
   }
+
+  alternarMenu(): void {
+    this.menuAberto.update(valor => !valor);
+  }
+
+  fecharMenu(): void {
+    this.menuAberto.set(false);
+  }
+
 }
