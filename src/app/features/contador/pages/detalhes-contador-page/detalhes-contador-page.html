@@ -1,7 +1,6 @@
 <div class="conteudo">
-
-@if (contador(); as contadorAtual) {
-  <app-menu-navegacao />
+  @if (contador(); as contadorAtual) {
+    <app-menu-navegacao />
 
     <!-- Card Principal -->
     <div class="card-principal">
@@ -17,10 +16,26 @@
     <section class="secao-metas">
       <h2 class="subtitulo">Configurações e Metas</h2>
       <div class="cards-grid">
-        <app-card-detalhes icone="flag" nome="Meta" [valor]="contadorAtual.meta ?? 'Indefinido'"></app-card-detalhes>
-        <app-card-detalhes icone="vertical_align_bottom" nome="Mínimo" [valor]="contadorAtual.valorMinimo ?? 'Indefinido'"></app-card-detalhes>
-        <app-card-detalhes icone="vertical_align_top" nome="Maximo" [valor]="contadorAtual.valorMaximo ?? 'Indefinido'"></app-card-detalhes>
-        <app-card-detalhes icone="radio_button_unchecked" nome="Inicial" [valor]="contadorAtual.valorInicial ?? 'Indefinido'"></app-card-detalhes>
+        <app-card-detalhes
+          icone="flag"
+          nome="Meta"
+          [valor]="contadorAtual.meta ?? 'Indefinido'"
+        ></app-card-detalhes>
+        <app-card-detalhes
+          icone="vertical_align_bottom"
+          nome="Mínimo"
+          [valor]="contadorAtual.valorMinimo ?? 'Indefinido'"
+        ></app-card-detalhes>
+        <app-card-detalhes
+          icone="vertical_align_top"
+          nome="Maximo"
+          [valor]="contadorAtual.valorMaximo ?? 'Indefinido'"
+        ></app-card-detalhes>
+        <app-card-detalhes
+          icone="radio_button_unchecked"
+          nome="Inicial"
+          [valor]="contadorAtual.valorInicial ?? 'Indefinido'"
+        ></app-card-detalhes>
       </div>
     </section>
 
@@ -51,5 +66,5 @@
         </div>
       </div>
     </section>
-}
+  }
 </div>

@@ -4,30 +4,50 @@
 
     <ul class="menu">
       <li>
-        <a [routerLink]="['/contador', contadorAtual.id]">
+        <a 
+          [routerLink]="['/contador', contadorAtual.id]"
+          routerLinkActive="ativo"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
           Contador
         </a>
       </li>
       <li>
-        <a [routerLink]="['/contador', contadorAtual.id, 'historico']">
+        <a 
+          [routerLink]="['/contador', contadorAtual.id, 'historico']"
+          routerLinkActive="ativo"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
           Histórico
         </a>
       </li>
 
       <li>
-        <a [routerLink]="['/contador', contadorAtual.id, 'configuracoes']">
+        <a 
+          [routerLink]="['/contador', contadorAtual.id, 'configuracoes']"
+          routerLinkActive="ativo"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
           Configurações
         </a>
       </li>
 
       <li>
-        <a [routerLink]="['/contador', contadorAtual.id, 'detalhes']">
+        <a 
+          [routerLink]="['/contador', contadorAtual.id, 'detalhes']"
+          routerLinkActive="ativo"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
           Detalhes
         </a>
       </li>
 
       <li>
-        <a [routerLink]="['/contador']">
+        <a 
+          [routerLink]="['/contador']"
+          routerLinkActive="ativo"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
           Contadores
         </a>
       </li>

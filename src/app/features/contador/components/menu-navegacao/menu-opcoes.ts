@@ -1,12 +1,15 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { Contador } from '../../models/contador';
 import { ContadorService } from '../../contador.service';
 
 @Component({
   selector: 'app-menu-navegacao',
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+  ],
   templateUrl: './menu-navegacao.html',
   styleUrls: ['./menu-navegacao.scss'],
 })

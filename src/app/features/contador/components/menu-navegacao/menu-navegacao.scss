@@ -2,23 +2,30 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+
 }
 
 .menu {
   margin: 0;
   padding: 10px 16px;
   list-style: none;
-
+  
   display: flex;
   gap: 20px;
-
+  
   border-radius: 12px;
 }
 
 .menu a {
+  color: var(--color-primary-container);
   font-size: 16px;
   text-decoration: none;
   cursor: pointer;
+
+  &.ativo {
+    color: var(--color-primary-container);
+    font-weight: 600;
+  }
 }
 
 .menu a:hover {
