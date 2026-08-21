@@ -1,6 +1,14 @@
 <div class="container">
   <div class="primeira-linha">
-    <h3>{{ movimentacao().tipo }}</h3>
+    <h3
+      [class.incremento]="movimentacao().tipo == TipoMovimentacao.INCREMENTO"
+      [class.decremento]="movimentacao().tipo == TipoMovimentacao.DECREMENTO"
+      [class.reset]="movimentacao().tipo == TipoMovimentacao.RESET"
+      [class.iniciacao]="movimentacao().tipo == TipoMovimentacao.DEFINICAO_INICIAL"
+      [class.manual]="movimentacao().tipo == TipoMovimentacao.AJUSTE_MANUAL"
+    >
+      {{ movimentacao().tipo }}
+    </h3>
     <h3 class="quantidade">{{ movimentacao().quantidade }}</h3>
   </div>
   <p>{{ movimentacao().criadoEm | date:'dd/MM/yyyy' }} as {{ movimentacao().criadoEm | date:'HH:mm:ss' }}</p>

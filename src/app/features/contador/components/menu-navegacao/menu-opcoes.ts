@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+
 import { Contador } from '../../models/contador';
 import { ContadorService } from '../../contador.service';
 
@@ -10,26 +11,35 @@ import { ContadorService } from '../../contador.service';
   styleUrls: ['./menu-navegacao.scss'],
 })
 export class MenuOpcoes implements OnInit {
+
   readonly contador = signal<Contador | null>(null);
+
   private readonly route = inject(ActivatedRoute);
   private readonly contadorService = inject(ContadorService);
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    this.route.paramMap.subscribe(params => {
 
-    if (!id) {
-      console.error('ID do contador não encontrado na rota');
-      return;
-    }
+      const id = params.get('id');
 
-    this.buscarContador(id);
+      if (!id) {
+        console.error('ID do contador não encontrado na rota');
+        this.contador.set(null);
+        return;
+      }
+
+      this.buscarContador(id);
+    });
   }
 
-  buscarContador(id: string) {
-    const contadorEncontrado = this.contadorService.buscarPorId(id);
+  private buscarContador(id: string): void {
+
+    const contadorEncontrado =
+      this.contadorService.buscarPorId(id);
 
     if (!contadorEncontrado) {
       console.error('Contador não encontrado');
+      this.contador.set(null);
       return;
     }
 

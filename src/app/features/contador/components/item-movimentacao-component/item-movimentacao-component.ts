@@ -1,6 +1,7 @@
 import { Component, inject, input } from '@angular/core';
 import { Movimentacao } from '../../../movimentacao/models/movimentacao';
 import { DatePipe } from '@angular/common';
+import { TipoMovimentacao } from '../../../movimentacao/models/tipo-movimentacao';
 
 @Component({
   selector: 'app-item-movimentacao-component',
@@ -10,4 +11,5 @@ import { DatePipe } from '@angular/common';
 })
 export class ItemMovimentacaoComponent {
   readonly movimentacao = input.required<Movimentacao>();
+  protected readonly TipoMovimentacao = TipoMovimentacao;
 }

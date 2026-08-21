@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Movimentacao } from '../models/movimentacao';
-import { PostMovimentacaoRequest } from '../models/post-movimentacao';
+import { Movimentacao } from './models/movimentacao';
+import { PostMovimentacaoRequest } from './models/post-movimentacao';
 
 @Injectable({
   providedIn: 'root',
@@ -13,6 +13,19 @@ export class MovimentacaoService {
     return dados ? JSON.parse(dados) : [];
   }
 
+  listarMovimentacoesDoContador(contadorId: string): Movimentacao[] {
+  const dados = localStorage.getItem(this.chave);
+
+  if (!dados) {
+    return [];
+  }
+
+  const movimentacoes: Movimentacao[] = JSON.parse(dados);
+  return movimentacoes.filter(
+    movimentacao => movimentacao.contadorId === contadorId
+  ).reverse();
+}
+
   salvar(postMovimentacao: PostMovimentacaoRequest) {
     const movimentacoes = this.listar();
 
@@ -23,7 +36,6 @@ export class MovimentacaoService {
     };
 
     movimentacoes.push(movimentacao);
-
     this.salvarLista(movimentacoes);
   }
 

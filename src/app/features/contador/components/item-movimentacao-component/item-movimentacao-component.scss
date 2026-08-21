@@ -1,6 +1,6 @@
 .container {
   background-color: rgb(244, 255, 244);
-  border: 2px solid var(--color-primary);
+  border: 1px solid var(--color-primary);
   margin: 16px auto;
   border-radius: 12px;
   width: 768px;
@@ -19,4 +19,21 @@
   .quantidade {
     color: var(--color-primary);
   }
+
+  .incremento {
+    color: blue;
+  }
+
+  .decremento {
+    color: chocolate;
+  }
+
+  .reset {
+    color: red;
+  }
+
+  .manual {
+    color: cadetblue;
+  }
+
 }

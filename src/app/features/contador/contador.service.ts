@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { PostMovimentacaoRequest } from '../movimentacao/models/post-movimentacao';
 import { TipoMovimentacao } from '../movimentacao/models/tipo-movimentacao';
-import { MovimentacaoService } from '../movimentacao/services/movimentacao.service';
+import { MovimentacaoService } from '../movimentacao/movimentacao.service';
 import { putRequestParaContador } from './mappers/contador-mapper';
 import { Contador } from './models/contador';
 import { PatchContadorRequest } from './models/PatchContadorRequest';
@@ -110,7 +110,7 @@ export class ContadorService {
     const movimentacao: PostMovimentacaoRequest = {
       contadorId: contador.id,
       quantidade: contador.decremento,
-      tipo: TipoMovimentacao.INCREMENTO,
+      tipo: TipoMovimentacao.DECREMENTO,
     };
 
     this.movimentacaoService.salvar(movimentacao);
