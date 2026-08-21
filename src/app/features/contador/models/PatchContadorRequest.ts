@@ -6,7 +6,7 @@ export interface PatchContadorRequest {
   decremento?: number;
   valorInicial?: number;
   valorMinimo?: number;
-  valorMaximo?: number;
+  valorMaximo?: number | null;
 
   mostrarBotaoReset?: boolean;
   mostrarBotaoEditar?: boolean;

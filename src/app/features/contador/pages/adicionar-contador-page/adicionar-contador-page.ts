@@ -22,43 +22,40 @@ export class AdicionarContadorPage {
   private readonly router = inject(Router);
 
   formulario = new FormGroup({
-  nome: new FormControl('', {
-    nonNullable: true,
-    validators: Validators.required,
-  }),
+    nome: new FormControl('', {
+      nonNullable: true,
+      validators: Validators.required,
+    }),
 
-  valorAtual: new FormControl(0, {
-    nonNullable: true,
-    validators: Validators.required,
-  }),
+    valorAtual: new FormControl(0, {
+      nonNullable: true,
+      validators: Validators.required,
+    }),
 
-  incremento: new FormControl(1, {
-    nonNullable: true,
-    validators: Validators.required,
-  }),
+    incremento: new FormControl(1, {
+      nonNullable: true,
+      validators: Validators.required,
+    }),
 
-  decremento: new FormControl(1, {
-    nonNullable: true,
-    validators: Validators.required,
-  }),
+    decremento: new FormControl(1, {
+      nonNullable: true,
+      validators: Validators.required,
+    }),
 
-  valorInicial: new FormControl(0, {
-    nonNullable: true,
-    validators: Validators.required,
-  }),
+    valorInicial: new FormControl(0, {
+      nonNullable: true,
+      validators: Validators.required,
+    }),
 
-  valorMinimo: new FormControl(0, {
-    nonNullable: true,
-    validators: Validators.required,
-  }),
+    valorMinimo: new FormControl(0, {
+      nonNullable: true,
+      validators: Validators.required,
+    }),
 
-  valorMaximo: new FormControl(0, {
-    nonNullable: true,
-    validators: Validators.required,
-  }),
+    valorMaximo: new FormControl<number | null>(null),
 
-  meta: new FormControl<number | null>(null),
-});
+    meta: new FormControl<number | null>(null),
+  });
 
   adicionar() {
     if (this.formulario.invalid) {

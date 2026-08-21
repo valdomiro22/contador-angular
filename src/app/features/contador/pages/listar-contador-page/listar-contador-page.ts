@@ -15,7 +15,7 @@ export class ListarContadorPage implements OnInit {
   readonly listaContadores = signal<Contador[]>([]);
 
   ngOnInit(): void {
-    const contadoresRecebidos = this.contadorService.listar();
+    const contadoresRecebidos = this.contadorService.listar().reverse();
     this.listaContadores.set(contadoresRecebidos);
   }
 

@@ -6,7 +6,7 @@ export interface PostContadorRequest {
   decremento: number;
   valorInicial: number;
   valorMinimo: number;
-  valorMaximo: number;
+  valorMaximo: number | null;
 
   meta: number | null;
 }
