@@ -6,6 +6,28 @@
       <p>{{ formatarValor(contador()?.valorAtual ?? 0) }}</p>
     </div>
 
+    @if (ct.mostrarLimites) {
+      <div class="limites">
+        <app-item-limite-component
+          nome="Minimo"
+          [valor]="ct.valorMinimo"
+          [comBackground]="ct.valorAtual <= ct.valorMinimo"
+        />
+
+        <app-item-limite-component
+          nome="meta"
+          [valor]="ct.meta ?? 'Indefinido'"
+          [comBackground]="ct.meta !== null && ct.valorAtual >= ct.meta"
+        />
+
+        <app-item-limite-component
+          nome="Maximo"
+          [valor]="ct.valorMaximo ?? 'Indefinido'"
+          [comBackground]="ct.valorMaximo !== null && ct.valorAtual >= ct.valorMaximo"
+        />
+      </div>
+    }
+
     <app-botao-adicionar-component
       class="botao"
       (clicou)="incrementar()"

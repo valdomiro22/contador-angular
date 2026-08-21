@@ -9,10 +9,18 @@ import { I } from '@angular/cdk/keycodes';
 import { MenuOpcoes } from "../../components/menu-navegacao/menu-opcoes";
 import { MatIcon } from '@angular/material/icon';
 import { AlertDialog } from '../../components/alert-dialog/alert-dialog';
+import { ItemLimiteComponent } from '../../components/item-limite-component/item-limite-component';
 
 @Component({
   selector: 'app-home-page',
-  imports: [BotaoAdicionarComponent, BotaoSubtrairComponent, MenuOpcoes, MatIcon, RouterLink],
+  imports: [
+    BotaoAdicionarComponent,
+    BotaoSubtrairComponent,
+    MenuOpcoes,
+    MatIcon,
+    RouterLink,
+    ItemLimiteComponent,
+  ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -67,7 +75,11 @@ export class HomePage implements OnInit {
   }
 
   formatarValor(valor: number): string {
-    return valor.toString().padStart(4, '0');
+    if (valor >= 0) {
+      return valor.toString().padStart(5, '0');
+    } else {
+      return valor.toString();
+    }
   }
 
   incrementar(): void {

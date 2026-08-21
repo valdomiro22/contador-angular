@@ -6,13 +6,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
 }
 
 .display {
   width: 100%;
   border-radius: 24px;
-  padding: 16px 24px;
+  padding-top: 16px;
 
   p {
     margin: 0;
@@ -23,6 +22,10 @@
     font-family: 'Roboto', sans-serif;
     font-weight: bold;
   }
+}
+
+.botao {
+  margin-top: 50px;
 }
 
 .acoes {
@@ -51,4 +54,11 @@
   font-size: 40px;
   width: 40px;
   height: 40px;
+}
+
+.limites {
+  display: flex;
+  flex-direction: row;
+  margin-top: 16px;
+  gap: 10px;
 }

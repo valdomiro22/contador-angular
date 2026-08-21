@@ -1,0 +1,15 @@
+.container {
+  border: 1px solid var(--color-primary-container);
+  width: fit-content;
+  height: fit-content;
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.com-background {
+  background-color: salmon;
+  border: 1px solid salmon;
+  color: white;
+}
