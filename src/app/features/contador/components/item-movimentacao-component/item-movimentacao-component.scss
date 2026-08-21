@@ -1,0 +1,22 @@
+.container {
+  background-color: rgb(244, 255, 244);
+  border: 2px solid var(--color-primary);
+  margin: 16px auto;
+  border-radius: 12px;
+  width: 768px;
+  padding: 2px 20px;
+
+  .primeira-linha {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  p {
+    font-size: 12px;
+  }
+
+  .quantidade {
+    color: var(--color-primary);
+  }
+}

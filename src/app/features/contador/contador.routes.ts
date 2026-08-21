@@ -43,14 +43,14 @@ export const CONTADOR_ROUTES: Routes = [
       ),
     title: 'Detalhes',
   },
-  // {
-  //   path: AppRoutePaths.historicoContador,
-  //   loadComponent: () =>
-  //     import('./pages/historico-movimentacoes/historico-movimentacoes').then(
-  //       (m) => m.HistoricoMovimentacoes,
-  //     ),
-  //   title: 'Histórico',
-  // },
+  {
+    path: AppRoutePaths.historicoContador,
+    loadComponent: () =>
+      import('./pages/historico-contador-page/historico-contador-page').then(
+        (m) => m.HistoricoContadorPage,
+      ),
+    title: 'Histórico',
+  },
 
   // A rota dinâmica deve ficar depois das rotas específicas
   {

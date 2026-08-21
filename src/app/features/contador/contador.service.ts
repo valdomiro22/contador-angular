@@ -1,15 +1,19 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { PostMovimentacaoRequest } from '../movimentacao/models/post-movimentacao';
+import { TipoMovimentacao } from '../movimentacao/models/tipo-movimentacao';
+import { MovimentacaoService } from '../movimentacao/services/movimentacao.service';
+import { putRequestParaContador } from './mappers/contador-mapper';
 import { Contador } from './models/contador';
-import { postRequestParaContador, putRequestParaContador } from './mappers/contador-mapper';
+import { PatchContadorRequest } from './models/PatchContadorRequest';
 import { PostContadorRequest } from './models/post-contador-request';
 import { PutContadorRequest } from './models/put-contador-request';
-import { PatchContadorRequest } from './models/PatchContadorRequest';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ContadorService {
   private readonly chave = 'contador';
+  private readonly movimentacaoService = inject(MovimentacaoService);
 
   listar(): Contador[] {
     const dados = localStorage.getItem(this.chave);
@@ -37,6 +41,14 @@ export class ContadorService {
     };
 
     contadores.push(contador);
+
+    const movimentacao: PostMovimentacaoRequest = {
+      contadorId: contador.id,
+      quantidade: contador.valorAtual,
+      tipo: TipoMovimentacao.DEFINICAO_INICIAL,
+    };
+
+    this.movimentacaoService.salvar(movimentacao);
 
     this.salvarLista(contadores);
   }
@@ -70,6 +82,14 @@ export class ContadorService {
 
     this.salvarLista(contadores);
 
+    const movimentacao: PostMovimentacaoRequest = {
+      contadorId: contador.id,
+      quantidade: contador.incremento,
+      tipo: TipoMovimentacao.INCREMENTO,
+    };
+
+    this.movimentacaoService.salvar(movimentacao);
+
     return contador;
   }
 
@@ -86,6 +106,14 @@ export class ContadorService {
     contador.editadoEm = new Date().toISOString();
 
     this.salvarLista(contadores);
+
+    const movimentacao: PostMovimentacaoRequest = {
+      contadorId: contador.id,
+      quantidade: contador.decremento,
+      tipo: TipoMovimentacao.INCREMENTO,
+    };
+
+    this.movimentacaoService.salvar(movimentacao);
 
     return contador;
   }
@@ -115,6 +143,16 @@ export class ContadorService {
 
     this.salvarLista(contadores);
 
+    if (dados.valorAtual !== null) {
+      const movimentacao: PostMovimentacaoRequest = {
+        contadorId: id,
+        quantidade: dados.valorAtual!,
+        tipo: TipoMovimentacao.AJUSTE_MANUAL,
+      };
+
+      this.movimentacaoService.salvar(movimentacao);
+    }
+
     return contadores[indice];
   }
 
@@ -131,6 +169,14 @@ export class ContadorService {
     contador.editadoEm = new Date().toISOString();
 
     this.salvarLista(contadores);
+
+    const movimentacao: PostMovimentacaoRequest = {
+      contadorId: id,
+      quantidade: contador.valorAtual,
+      tipo: TipoMovimentacao.RESET,
+    };
+
+    this.movimentacaoService.salvar(movimentacao);
 
     return contador;
   }

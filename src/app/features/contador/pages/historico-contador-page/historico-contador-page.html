@@ -1,0 +1,11 @@
+<div class="container">
+  <app-menu-navegacao />
+  
+  <div class="listagem">
+     @for (item of listaMovimentacoes(); track item.id) {
+      <app-item-movimentacao-component 
+        [movimentacao]="item"
+      />
+     }
+  </div>
+</div>

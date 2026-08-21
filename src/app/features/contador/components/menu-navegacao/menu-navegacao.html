@@ -4,6 +4,11 @@
 
     <ul class="menu">
       <li>
+        <a [routerLink]="['/contador', contadorAtual.id]">
+          Contador
+        </a>
+      </li>
+      <li>
         <a [routerLink]="['/contador', contadorAtual.id, 'historico']">
           Histórico
         </a>

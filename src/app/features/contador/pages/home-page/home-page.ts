@@ -1,15 +1,14 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ContadorService } from '../../contador.service';
-import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { Contador } from '../../models/contador';
+import { MatIcon } from '@angular/material/icon';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { AlertDialog } from '../../components/alert-dialog/alert-dialog';
 import { BotaoAdicionarComponent } from '../../components/botao-adicionar-component/botao-adicionar-component';
 import { BotaoSubtrairComponent } from '../../components/botao-subtrair-component/botao-subtrair-component';
-import { I } from '@angular/cdk/keycodes';
-import { MenuOpcoes } from "../../components/menu-navegacao/menu-opcoes";
-import { MatIcon } from '@angular/material/icon';
-import { AlertDialog } from '../../components/alert-dialog/alert-dialog';
 import { ItemLimiteComponent } from '../../components/item-limite-component/item-limite-component';
+import { MenuOpcoes } from "../../components/menu-navegacao/menu-opcoes";
+import { ContadorService } from '../../contador.service';
+import { Contador } from '../../models/contador';
 
 @Component({
   selector: 'app-home-page',
