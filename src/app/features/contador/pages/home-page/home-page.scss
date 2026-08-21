@@ -1,8 +1,12 @@
 .container {
-  max-width: 1100px;
+  width: 768px;
   margin: 0 auto;
-  padding: 32px;
 
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo-central {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -11,16 +15,28 @@
 .display {
   width: 100%;
   border-radius: 24px;
-  padding-top: 16px;
+  margin-top: 16px;
+  padding: 10px 0;
+
+  background-color: transparent;
 
   p {
     margin: 0;
     text-align: center;
     font-size: 120px;
-    color: var(--color-primary-container);
     line-height: 90%;
     font-family: 'Roboto', sans-serif;
     font-weight: bold;
+
+    color: var(--color-primary-container);
+  }
+
+  &.com-fundo {
+    background-color: var(--color-primary-container);
+
+    p {
+      color: white;
+    }
   }
 }
 
@@ -32,7 +48,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
+  width: fit-content;
+  gap: 250px;
   margin-top: 24px;
 }
 

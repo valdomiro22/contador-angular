@@ -4,10 +4,11 @@ import { ContadorService } from '../../contador.service';
 import { ActivatedRoute } from '@angular/router';
 import { Contador } from '../../models/contador';
 import { CardDetalhesComponent } from '../../components/card-detalhes-component/card-detalhes-component';
+import { MenuOpcoes } from '../../components/menu-navegacao/menu-opcoes';
 
 @Component({
   selector: 'app-detalhes-contador-page',
-  imports: [CardDetalhesComponent, MatIcon],
+  imports: [CardDetalhesComponent, MatIcon, MenuOpcoes],
   templateUrl: './detalhes-contador-page.html',
   styleUrl: './detalhes-contador-page.scss',
 })
