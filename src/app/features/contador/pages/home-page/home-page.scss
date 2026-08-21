@@ -79,3 +79,24 @@
   margin-top: 16px;
   gap: 10px;
 }
+
+/* TELAS MENORES */
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  .display {
+    p {
+      font-size: 80px;
+    }
+  }
+
+  .acoes {
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+  }
+}

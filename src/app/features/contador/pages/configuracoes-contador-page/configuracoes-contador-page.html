@@ -119,11 +119,11 @@
         icone1="menu"
         descricao="Operação principal"
         icone2="arrow_forward_ios"
-        [valor]="contadorAtual.subtracaoComoPrincipal ? 'ADIÇÃO' : 'SUBTRAÇÃO'"
-        [botao]="true"
-        [switchAtivo]="contadorAtual.subtracaoComoPrincipal"
-        (onChangedSwitch)="atualizarOperacaoPrincipal($event)"
-      />
+          [valor]="contadorAtual.subtracaoComoPrincipal ? 'SUBTRAÇÃO' : 'ADIÇÃO'"
+          [botao]="true"
+          [switchAtivo]="contadorAtual.subtracaoComoPrincipal"
+          (onChangedSwitch)="atualizarOperacaoPrincipal($event)"
+        />
     </div>
 
     <!-- Botões e aparência -->

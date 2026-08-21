@@ -33,19 +33,33 @@
         </div>
       }
 
-      <app-botao-adicionar-component
+      @if (ct.subtracaoComoPrincipal) {
+        <app-botao-subtrair-component
+          class="botao"
+          (clicou)="decrementar()"
+          [isPrincipal]="true"
+          [efeitoAoClicar]="ct.efeitoVisualAoClicar"
+        />
+        <app-botao-adicionar-component
         class="botao"
-        (clicou)="incrementar()"
-        [isPrincipal]="false"
-        [efeitoAoClicar]="false"
-      />
-
-      <app-botao-subtrair-component
+          (clicou)="incrementar()"
+          [isPrincipal]="false"
+          [efeitoAoClicar]="ct.efeitoVisualAoClicar"
+        />
+      } @else {
+        <app-botao-adicionar-component
         class="botao"
-        (clicou)="decrementar()"
-        [isPrincipal]="false"
-        [efeitoAoClicar]="false"
-      />
+          (clicou)="incrementar()"
+          [isPrincipal]="true"
+          [efeitoAoClicar]="ct.efeitoVisualAoClicar"
+        />
+        <app-botao-subtrair-component
+        class="botao"
+          (clicou)="decrementar()"
+          [isPrincipal]="false"
+          [efeitoAoClicar]="ct.efeitoVisualAoClicar"
+        />
+      }
 
       <div class="acoes">
         <div class="acao-esquerda">
