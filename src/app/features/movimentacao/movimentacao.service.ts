@@ -14,17 +14,15 @@ export class MovimentacaoService {
   }
 
   listarMovimentacoesDoContador(contadorId: string): Movimentacao[] {
-  const dados = localStorage.getItem(this.chave);
+    const dados = localStorage.getItem(this.chave);
 
-  if (!dados) {
-    return [];
+    if (!dados) {
+      return [];
+    }
+
+    const movimentacoes: Movimentacao[] = JSON.parse(dados);
+    return movimentacoes.filter((movimentacao) => movimentacao.contadorId === contadorId).reverse();
   }
-
-  const movimentacoes: Movimentacao[] = JSON.parse(dados);
-  return movimentacoes.filter(
-    movimentacao => movimentacao.contadorId === contadorId
-  ).reverse();
-}
 
   salvar(postMovimentacao: PostMovimentacaoRequest) {
     const movimentacoes = this.listar();

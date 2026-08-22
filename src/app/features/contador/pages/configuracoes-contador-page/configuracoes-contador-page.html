@@ -25,7 +25,7 @@
 
       <app-item-configuracao
         icone1="radio_button_unchecked"
-        descricao="Valor Atual"
+        descricao="Valor atual"
         icone2="arrow_forward_ios"
         [valor]="contadorAtual.valorAtual"
         [botao]="false"
@@ -55,7 +55,7 @@
 
       <app-item-configuracao
         icone1="vertical_align_top"
-        descricao="Valor maximo"
+        descricao="Valor máximo "
         icone2="arrow_forward_ios"
         [valor]="contadorAtual.valorMaximo"
         [botao]="false"
@@ -76,7 +76,7 @@
         [botao]="false"
         (clicouIcone2)="abrirDialogMeta(
           'meta',
-          'Alterar Meta',
+          'Alterar meta',
           contadorAtual.meta ?? -1
         )"
       />
@@ -93,7 +93,7 @@
         [botao]="false"
         (clicouIcone2)="abrirDialogMeta(
           'incremento',
-          'Alterar Incremento',
+          'Alterar incremento',
           contadorAtual.incremento
         )"
       />
@@ -102,13 +102,13 @@
 
       <app-item-configuracao
         icone1="remove"
-        descricao="Incremento padrão"
+        descricao="Decremento padrão"
         icone2="arrow_forward_ios"
         [valor]="'-' + contadorAtual.decremento"
         [botao]="false"
         (clicouIcone2)="abrirDialogMeta(
           'decremento',
-          'Alterar Incremento',
+          'Alterar decremento',
           contadorAtual.decremento
         )"
       />
@@ -162,8 +162,8 @@
         descricao="Mostrar limites"
         icone2="arrow_forward_ios"
         [valor]="contadorAtual.mostrarLimites
-          ? 'Exibir MAXIMO, MINIMO E META na tela do contador'
-          : 'Ocultar MAXIMO, MINIMO E META na tela do contador'"
+          ? 'Exibir MÁXIMO, MÍNIMO E META na tela do contador'
+          : 'Ocultar MÁXIMO, MÍNIMO E META na tela do contador'"
         [botao]="true"
         [switchAtivo]="contadorAtual.mostrarLimites"
         (onChangedSwitch)="mostrarBotaoLimites($event)"
